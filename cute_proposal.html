@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>น้องนุ่น❤️</title>
+  <style>
+    :root{
+      --bg1:#FFF6F9; --bg2:#FFFDF6;
+      --accent:#FF6B9A; --accent-2:#FFD1E8; --text:#3a2b37;
+      --glass: rgba(255,255,255,0.7);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Noto Sans Thai', sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: radial-gradient(circle at 10% 10%, #FFF0F6 0%, var(--bg1) 30%, var(--bg2) 100%);
+      color:var(--text); display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .card{
+      width:100%; max-width:920px; border-radius:18px; padding:28px; backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,255,0.7));
+      box-shadow: 0 8px 30px rgba(66, 12, 78, 0.08);
+      display:grid; grid-template-columns: 1fr 380px; gap:20px; align-items:center;
+    }
+    @media(max-width:800px){ .card{grid-template-columns:1fr; padding:20px} .aside{order:2} }
+
+    .left{
+      padding:18px;
+    }
+    h1{margin:6px 0 6px;font-size:30px; letter-spacing:0.3px}
+    .subtitle{color:#6b535f; margin-bottom:12px}
+    .story{
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,245,250,0.6));
+      border-radius:12px; padding:14px; font-size:15px; line-height:1.5; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .typewriter{display:inline-block; border-right:2px solid var(--accent); padding-right:6px; animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{border-color:transparent}}
+
+    .aside{
+      padding:18px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;
+    }
+    .heart-wrap{position:relative; width:220px; height:220px; display:flex; align-items:center; justify-content:center}
+    .heart-svg{width:160px; height:160px; transform-origin:center; animation:pulse 1500ms infinite}
+    @keyframes pulse{0%{transform:scale(0.95)}50%{transform:scale(1.06)}100%{transform:scale(0.95)}}
+
+    .buttons{display:flex; gap:12px; margin-top:6px}
+    button{font-weight:600; padding:12px 20px; border-radius:12px; border:0; cursor:pointer; font-size:16px}
+    .yes{background:linear-gradient(90deg,var(--accent), #FF9DBE); color:white; box-shadow:0 8px 18px rgba(255,107,154,0.18)}
+    .no{background:transparent; border:2px solid #ECD3DC; color:var(--text);}
+
+    .no.mischief{position:relative; transition:transform 300ms cubic-bezier(.2,.9,.3,1)}
+
+    .footer-small{font-size:13px; color:#7a5f6c; margin-top:8px}
+
+    .modal-backdrop{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50}
+    .modal{background:linear-gradient(180deg,#fff,#fff0f6); padding:22px; border-radius:14px; width:90%; max-width:520px; box-shadow:0 30px 80px rgba(80,24,60,0.18); text-align:center}
+    .modal h2{margin-top:6px}
+
+    .confetti-canvas{position:fixed; left:0; top:0; pointer-events:none; z-index:60}
+
+    .small-note{font-size:14px; color:#6b535f}
+
+    .sparkle{position:absolute; width:8px; height:8px; background:var(--accent); border-radius:50%; filter:blur(.6px); opacity:0.9}
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="proposalTitle">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M12 21s-7-4.35-9-7A6 6 0 0112 6a6 6 0 019 8c-2 2.65-9 7-9 7z" fill="#FF9DBE"/>
+        </svg>
+        <div>
+          <h1 id="proposalTitle">เป็นแฟนพี่มั้ยจิ๋ว💗</h1>
+          <div class="subtitle"></div>
+        </div>
+      </div>
+
+      <div class="story" style="margin-top:14px">
+        <p>ดีจั๊ป<span class="typewriter" id="nameType">คนที่น่ารัก</span></p>
+        <p></p>
+        <p><strong>จะเป็นแฟนพี่มั้ย?</strong></p>
+        <p class="footer-small"><em></em></p>
+      </div>
+    </div>
+
+    <div class="aside">
+      <div class="heart-wrap">
+        <svg class="heart-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#FF9DBE"/>
+              <stop offset="1" stop-color="#FF6B9A"/>
+            </linearGradient>
+          </defs>
+          <path d="M12.1 21s-7-4.6-9-7A6 6 0 0112 4a6 6 0 019 10c-2 2.4-8.9 7-8.9 7z" fill="url(#g)" transform="translate(0,0)"/>
+        </svg>
+      </div>
+
+      <div class="buttons" role="group" aria-label="ตอบรับคำขอเป็นแฟน">
+        <button class="yes" id="yesBtn">เป็นค่ะ💕</button>
+        <button class="no" id="noBtn">อาจจะยังค่ะ</button>
+      </div>
+
+      <div class="small-note"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">ขอบคุณน๊าตัวจิ๋ว💕</h2>
+      <p>ขอบคุณที่ตอบรับ — เราจะเริ่มต้นเรื่องราวดีๆ ด้วยกันนะ 💖</p>
+      <p style="margin-top:8px"><button class="yes" id="closeModal">กอดเลย 🤗</button></p>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti-canvas"></canvas>
+
+  <script>
+    (function(){
+      const el = document.getElementById('nameType');
+      const text = el.textContent;
+      el.textContent = '';
+      let i=0;
+      function step(){
+        if(i<=text.length){ el.textContent = text.slice(0,i); i++; setTimeout(step, 90 + Math.random()*40); }
+        else{ el.classList.remove('typewriter'); }
+      }
+      step();
+    })();
+
+    (function(){
+      const no = document.getElementById('noBtn');
+      let dodges=0;
+      function moveRandom(){
+        const parent = no.parentElement.getBoundingClientRect();
+        const card = document.querySelector('.card').getBoundingClientRect();
+        const maxX = Math.max(40, card.width - parent.width - 60);
+        const maxY = Math.max(0, card.height - parent.height - 40);
+        const x = (Math.random()*maxX) - (maxX/2);
+        const y = (Math.random()*maxY) - (maxY/2);
+        no.style.transform = `translate(${x}px, ${y}px)`;
+        no.classList.add('mischief');
+      }
+      no.addEventListener('mouseenter', ()=>{
+        dodges++;
+        if(dodges<5) moveRandom();
+        else{
+          no.textContent = 'เอ๊ะ...';
+          setTimeout(()=> no.textContent='ไม่ใช่ตอนนี้',800);
+          moveRandom();
+        }
+      });
+      no.addEventListener('click', (e)=>{ e.preventDefault(); moveRandom(); });
+    })();
+
+    (function(){
+      const yes = document.getElementById('yesBtn');
+      const modal = document.getElementById('modalBackdrop');
+      const close = document.getElementById('closeModal');
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      let W=0,H=0, particles=[];
+      function resize(){ W=canvas.width = window.innerWidth; H=canvas.height = window.innerHeight }
+      window.addEventListener('resize', resize); resize();
+      function spawnConfetti(){
+        particles = [];
+        const count = 120;
+        for(let i=0;i<count;i++){
+          particles.push({
+            x: Math.random()*W, y: -10 - Math.random()*H/4,
+            vx: (Math.random()-0.5)*6, vy: 2+Math.random()*5,
+            r: 6+Math.random()*8, color: `hsl(${Math.random()*360} 80% 65%)`, rot: Math.random()*360, vr: (Math.random()-0.5)*6
+          });
+        }
+        animate();
+      }
+      let raf;
+      function animate(){
+        ctx.clearRect(0,0,W,H);
+        for(let p of particles){
+          p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6);
+          ctx.restore();
+        }
+        particles = particles.filter(p=> p.y < H + 50);
+        if(particles.length>0) raf = requestAnimationFrame(animate); else cancelAnimationFrame(raf);
+      }
+      yes.addEventListener('click', ()=>{
+        modal.style.display='flex'; modal.setAttribute('aria-hidden','false');
+        spawnConfetti();
+      });
+      close.addEventListener('click', ()=>{ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+      document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); } });
+    })();
+  </script>
+</body>
+</html>
